@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gene-AI Cancer Risk Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .page { display: none; }
+        .page.active { display: block; }
+        .accordion-content { display: none; }
+        .accordion-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-gradient-to-b from-blue-900 to-blue-800 text-white shadow-lg">
+            <div class="p-6">
+                <h1 class="text-2xl font-bold mb-8">Gene-AI</h1>
+                <nav class="space-y-2">
+                    <div class="nav-item cursor-pointer p-3 rounded-lg hover:bg-blue-700 transition-colors active" data-page="overview">
+                        <span class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                            </svg>
+                            Overview
+                        </span>
+                    </div>
+                    <div class="nav-item cursor-pointer p-3 rounded-lg hover:bg-blue-700 transition-colors" data-page="analyzer">
+                        <span class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            Risk Analyzer
+                        </span>
+                    </div>
+                    <div class="nav-item cursor-pointer p-3 rounded-lg hover:bg-blue-700 transition-colors" data-page="faq">
+                        <span class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            FAQ
+                        </span>
+                    </div>
+                    <div class="nav-item cursor-pointer p-3 rounded-lg hover:bg-blue-700 transition-colors" data-page="chatbot">
+                        <span class="flex items-center">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
+                            </svg>
+                            Chatbot Assistant
+                        </span>
+                    </div>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto p-8">
+            <!-- Overview Page -->
+            <div id="overview" class="page active">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-6">Gene-AI Organizational Risk Analyzer</h1>
+                    <div class="bg-white rounded-lg shadow-md p-8 mb-6">
+                        <p class="text-lg text-gray-700 mb-4">
+                            Welcome to the Gene-AI Organizational Risk Analyzer. This is an <strong>informational tool</strong> designed for organizational wellness programs, research initiatives, and educational purposes. 
+                        </p>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                            <p class="text-gray-800">
+                                <strong>Important Disclaimer:</strong> This tool is <strong>NOT</strong> a medical diagnostic device. It is not intended for personal medical diagnosis, treatment, or prevention of any disease. Always consult qualified healthcare professionals for medical advice.
+                            </p>
+                        </div>
+                        <h2 class="text-2xl font-semibold text-gray-800 mt-8 mb-4">About Gene Expression Analysis</h2>
+                        <p class="text-gray-700 mb-4">
+                            Gene expression analysis is a powerful tool in modern biomedical research that measures the activity levels of genes within cells. By analyzing patterns of gene expression, researchers can identify biomarkers associated with various health conditions, including cancer.
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            This application uses a machine learning model trained on gene expression data to provide organizational risk assessments. The model analyzes key genetic markers and provides probabilistic assessments that can be used for:
+                        </p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 mb-4">
+                            <li>Organizational wellness program planning</li>
+                            <li>Research and educational purposes</li>
+                            <li>Population health trend analysis</li>
+                            <li>Informing healthcare policy discussions</li>
+                        </ul>
+                        <p class="text-gray-700">
+                            The underlying model is based on Logistic Regression, a statistical method that identifies relationships between gene expression levels and health outcomes. It has been trained on a curated dataset to provide accurate organizational-level insights.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk Analyzer Page -->
+            <div id="analyzer" class="page">
+                <div class="max-w-6xl mx-auto">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-6">Risk Analyzer</h1>
+                    <div class="bg-white rounded-lg shadow-md p-8 mb-6">
+                        <p class="text-gray-700 mb-6">
+                            Upload a CSV file with gene expression data for batch analysis. The CSV should contain columns for the 44 genes (gene_1, gene_2, gene_3, etc.). The model will calculate risk probabilities for each row in the file.
+                        </p>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">
+                                    Upload CSV File
+                                </label>
+                                <input 
+                                    type="file" 
+                                    id="csvFileInput" 
+                                    accept=".csv"
+                                    class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer"
+                                >
+                                <p class="mt-2 text-sm text-gray-500">
+                                    Expected columns: gene_1, gene_2, gene_3, gene_4, gene_6, gene_7, gene_10, gene_11, gene_12, gene_13, gene_14, gene_17, gene_18, gene_19, gene_20, gene_21, gene_22, gene_23, gene_24, gene_25, gene_26, gene_27, gene_28, gene_29, gene_30, gene_31, gene_32, gene_33, gene_34, gene_35, gene_36, gene_37, gene_38, gene_39, gene_40, gene_41, gene_42, gene_43, gene_44, gene_45, gene_46, gene_47, gene_48, gene_49
+                                </p>
+                            </div>
+                            <button 
+                                id="analyzeButton" 
+                                type="button"
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
+                                disabled
+                            >
+                                Analyze CSV File
+                            </button>
+                            <div id="fileInfo" class="hidden text-sm text-gray-600 bg-gray-50 p-3 rounded-lg"></div>
+                            <div id="progressInfo" class="hidden text-sm text-blue-600 bg-blue-50 p-3 rounded-lg">
+                                <div class="flex items-center">
+                                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                    <span id="progressText">Processing CSV file...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="resultsSection" class="bg-white rounded-lg shadow-md p-8 hidden">
+                        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Analysis Results</h2>
+                        <div id="resultsSummary" class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="text-sm text-gray-600">Total Records</div>
+                                <div id="totalRecords" class="text-2xl font-bold text-blue-700">0</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="text-sm text-gray-600">Average Risk</div>
+                                <div id="averageRisk" class="text-2xl font-bold text-green-700">0%</div>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg">
+                                <div class="text-sm text-gray-600">High Risk Count</div>
+                                <div id="highRiskCount" class="text-2xl font-bold text-red-700">0</div>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto mb-6">
+                            <table id="resultsTable" class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Row #</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Risk Probability</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Risk Level</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsTableBody" class="bg-white divide-y divide-gray-200">
+                                    <!-- Results will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="chartSection" class="hidden">
+                            <h3 class="text-xl font-semibold text-gray-800 mb-4">Visualization</h3>
+                            <div class="flex justify-center mb-6">
+                                <canvas id="riskChart" style="max-width: 400px; max-height: 400px;"></canvas>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <button 
+                                id="downloadResultsButton"
+                                class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors"
+                            >
+                                Download Results as CSV
+                            </button>
+                        </div>
+                        <p class="text-gray-700 text-center mt-4 text-sm">
+                            This is an organizational risk assessment and should not be used for personal medical diagnosis.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Page -->
+            <div id="faq" class="page">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h1>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq1">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>What is this tool?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p>This is an organizational tool designed for wellness programs, research initiatives, and educational purposes. It is NOT a medical diagnostic tool and should not be used for personal medical diagnosis, treatment, or prevention of any disease. Always consult qualified healthcare professionals for medical advice.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq2">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>How does this model work?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p>The model uses Logistic Regression, a statistical machine learning technique trained on gene expression data. It analyzes patterns in gene expression levels (specifically 44 different genes) and identifies relationships between these patterns and health outcomes. The model calculates a probability score based on the learned coefficients from the training data.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq3">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>What is gene expression?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p>Gene expression refers to the process by which information from a gene is used to create functional gene products, typically proteins. The level of gene expression indicates how active a particular gene is within a cell or tissue. Analyzing gene expression patterns can reveal important insights into cellular function, disease states, and biological processes. In this context, we measure the expression levels of specific genes that are known to be associated with health outcomes.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq4">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>What should I do if the result is high?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p><strong>Important:</strong> This tool is NOT a medical diagnosis. If you are concerned about your health or receive a high risk score in an organizational assessment, please consult a qualified healthcare professional. Only licensed medical professionals can provide proper medical diagnosis, treatment, and advice. This tool is for informational and organizational purposes only.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq5">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>What genes are analyzed?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p>The model analyzes 44 different genes (gene_1 through gene_49, with some numbers excluded). For user convenience, the Risk Analyzer form displays the top 10 most impactful genes based on the model's coefficients. These genes have been identified as having the strongest predictive power in the trained model.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq6">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>How accurate is this model?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p>The model has been trained on a curated dataset and evaluated for accuracy. However, it's important to remember that this is an organizational tool for research and wellness programs, not a medical diagnostic device. The accuracy metrics are relevant for population-level analysis, not individual medical diagnosis. Always consult healthcare professionals for personal health concerns.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="accordion-header cursor-pointer p-6 bg-blue-50 hover:bg-blue-100 transition-colors" data-accordion="faq7">
+                                <h3 class="text-xl font-semibold text-gray-800 flex justify-between items-center">
+                                    <span>Can I use this for personal health decisions?</span>
+                                    <svg class="w-5 h-5 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </h3>
+                            </div>
+                            <div class="accordion-content p-6 text-gray-700">
+                                <p><strong>No.</strong> This tool is explicitly designed for organizational, research, and educational purposes only. It is NOT intended for personal medical diagnosis, treatment, or health decision-making. Never use this tool as a substitute for professional medical advice, diagnosis, or treatment. Always consult qualified healthcare professionals for any health-related concerns or decisions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chatbot Page -->
+            <div id="chatbot" class="page">
+                <div class="max-w-4xl mx-auto">
+                    <h1 class="text-4xl font-bold text-gray-800 mb-6">Chatbot Assistant</h1>
+                    
+                    <!-- API Key Configuration -->
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-3">Google Gemini API Configuration</h2>
+                        <p class="text-sm text-gray-600 mb-4">
+                            To enable AI-powered responses, get a free API key from 
+                            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 hover:underline">Google AI Studio</a>.
+                            The chatbot will work without it, but with limited responses.
+                        </p>
+                        <div class="flex gap-2">
+                            <input 
+                                type="password" 
+                                id="apiKeyInput" 
+                                placeholder="Enter your Gemini API key (optional)" 
+                                class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                            <button 
+                                id="saveApiKeyButton" 
+                                class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors"
+                            >
+                                Save Key
+                            </button>
+                            <button 
+                                id="clearApiKeyButton" 
+                                class="bg-gray-500 hover:bg-gray-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors"
+                            >
+                                Clear
+                            </button>
+                        </div>
+                        <p id="apiKeyStatus" class="text-sm mt-2 text-gray-600"></p>
+                    </div>
+                    
+                    <!-- Chat Interface -->
+                    <div class="bg-white rounded-lg shadow-md p-6 flex flex-col" style="height: 600px;">
+                        <div id="chatMessages" class="flex-1 overflow-y-auto mb-4 space-y-4 p-4 bg-gray-50 rounded-lg">
+                            <div class="bg-blue-100 p-3 rounded-lg max-w-xs">
+                                <p class="text-gray-800">Hello! I'm your bioinformatics assistant. I can help explain concepts related to gene expression, cancer detection, and this ML model. Ask me about gene expression, the model algorithm, CSV upload, risk probabilities, or the genes analyzed. How can I assist you today?</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="chatInput" placeholder="Type your message..." class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button id="sendButton" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ============================================================================
+        // MODEL CONFIGURATION
+        // ============================================================================
+        // These values come from the trained machine learning model.
+        // To update them, run: python extract_coefficients.py
+        // Then copy the output into this file.
+        // ============================================================================
+        
+        // List of all 44 gene names (in the correct order)
+        const FEATURE_NAMES = ['gene_1', 'gene_2', 'gene_3', 'gene_4', 'gene_6', 'gene_7', 'gene_10', 'gene_11', 'gene_12', 'gene_13', 'gene_14', 'gene_17', 'gene_18', 'gene_19', 'gene_20', 'gene_21', 'gene_22', 'gene_23', 'gene_24', 'gene_25', 'gene_26', 'gene_27', 'gene_28', 'gene_29', 'gene_30', 'gene_31', 'gene_32', 'gene_33', 'gene_34', 'gene_35', 'gene_36', 'gene_37', 'gene_38', 'gene_39', 'gene_40', 'gene_41', 'gene_42', 'gene_43', 'gene_44', 'gene_45', 'gene_46', 'gene_47', 'gene_48', 'gene_49'];
+        
+        // ACTUAL COEFFICIENTS - Extracted from trained LogisticRegression model
+        const MODEL_COEFFICIENTS = [
+            -0.1692210381359614,
+            -0.25649925928957046,
+            0.2677143441079419,
+            -0.045097600294819164,
+            0.0022705913832700643,
+            -0.0036239765500407947,
+            0.1500329181477164,
+            -0.015554059828773602,
+            0.016265507515100593,
+            -0.03015860502702521,
+            -0.12766715715252858,
+            -0.004723003807442697,
+            -0.41617973682323617,
+            0.05449370103734128,
+            -0.30054215830920644,
+            -0.03373677497077702,
+            -0.09888701088731969,
+            0.0,
+            -0.01775502479887365,
+            -0.10086805443664537,
+            -0.2910907162879574,
+            0.26697136793709714,
+            -0.737495295911312,
+            -0.4173000029778639,
+            0.6723912750189285,
+            0.21784315627329892,
+            0.346372875210833,
+            -0.1439125842340984,
+            -0.2282112603639695,
+            0.09610402120561648,
+            -0.1071693986008806,
+            0.4905828946028393,
+            0.21505002933246067,
+            -0.16746328385316436,
+            -0.09592319388144797,
+            0.1216676364275456,
+            0.13171901211560857,
+            0.07098687653030693,
+            0.1484551412162245,
+            0.09640982166574691,
+            0.0567013547038349,
+            -0.19514093401941499,
+            0.24853481189399437,
+            0.15774783044108046
+        ];
+        
+        // ACTUAL INTERCEPT - Extracted from trained LogisticRegression model
+        const MODEL_INTERCEPT = 0.01398195397498351;
+        
+        // Find the 10 genes with the highest impact on predictions
+        function getTop10Features() {
+            // Create list with gene name, index, and importance (absolute coefficient)
+            const geneList = [];
+            for (let i = 0; i < FEATURE_NAMES.length; i++) {
+                geneList.push({
+                    name: FEATURE_NAMES[i],
+                    index: i,
+                    importance: Math.abs(MODEL_COEFFICIENTS[i])
+                });
+            }
+            
+            // Sort by importance (highest first) and take top 10
+            geneList.sort((a, b) => b.importance - a.importance);
+            return geneList.slice(0, 10);
+        }
+        
+        const TOP_10_FEATURES = getTop10Features();
+        
+        // ============================================================================
+        // LOGISTIC REGRESSION PREDICTION FUNCTIONS
+        // ============================================================================
+        
+        // ============================================================================
+        // PREDICTION FUNCTIONS
+        // ============================================================================
+        
+        // Multiply each gene value by its coefficient and sum them up
+        function calculateWeightedSum(geneValues, coefficients) {
+            if (geneValues.length !== coefficients.length) {
+                throw new Error('Number of gene values must match number of coefficients');
+            }
+            let sum = 0;
+            for (let i = 0; i < geneValues.length; i++) {
+                sum += geneValues[i] * coefficients[i];
+            }
+            return sum;
+        }
+        
+        // Convert a number to a probability between 0 and 1
+        function sigmoid(value) {
+            return 1 / (1 + Math.exp(-value));
+        }
+        
+        // Calculate risk probability from gene expression values
+        function predictProbability(geneValues) {
+            // Check we have the right number of genes
+            if (geneValues.length !== MODEL_COEFFICIENTS.length) {
+                throw new Error(`Need ${MODEL_COEFFICIENTS.length} gene values, got ${geneValues.length}`);
+            }
+            
+            // Step 1: Multiply each gene by its coefficient and add them up
+            const weightedSum = calculateWeightedSum(geneValues, MODEL_COEFFICIENTS);
+            
+            // Step 2: Add the intercept (bias term)
+            const linearCombination = weightedSum + MODEL_INTERCEPT;
+            
+            // Step 3: Convert to probability using sigmoid function
+            const probability = sigmoid(linearCombination);
+            
+            return probability;
+        }
+        
+        /**
+         * Convert partial inputs (top 10) to full 44-gene array
+         * Missing genes are set to 0 (or their mean value if available)
+         */
+        function expandToFullFeatures(top10Values, top10Indices) {
+            const fullFeatures = new Array(FEATURE_NAMES.length).fill(0);
+            top10Indices.forEach((idx, i) => {
+                fullFeatures[idx] = parseFloat(top10Values[i]) || 0;
+            });
+            return fullFeatures;
+        }
+        
+        // ============================================================================
+        // UI NAVIGATION
+        // ============================================================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.page');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Update active nav item
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target page
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(targetPage).classList.add('active');
+                });
+            });
+            
+            // FAQ Accordion
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const accordionId = this.getAttribute('data-accordion');
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('svg');
+                    
+                    content.classList.toggle('active');
+                    icon.classList.toggle('rotate-180');
+                });
+            });
+            
+            // ============================================================================
+            // CSV FILE UPLOAD AND PROCESSING
+            // ============================================================================
+            
+            const csvFileInput = document.getElementById('csvFileInput');
+            const analyzeButton = document.getElementById('analyzeButton');
+            const fileInfo = document.getElementById('fileInfo');
+            const progressInfo = document.getElementById('progressInfo');
+            const progressText = document.getElementById('progressText');
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsTableBody = document.getElementById('resultsTableBody');
+            let analysisResults = [];
+            let riskChart = null;
+            
+            // Enable/disable analyze button based on file selection
+            csvFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    analyzeButton.disabled = false;
+                    fileInfo.classList.remove('hidden');
+                    fileInfo.textContent = `Selected file: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+                } else {
+                    analyzeButton.disabled = true;
+                    fileInfo.classList.add('hidden');
+                }
+            });
+            
+            // ============================================================================
+            // CSV PROCESSING FUNCTIONS
+            // ============================================================================
+            
+            // Parse CSV text into headers and rows
+            function parseCSV(csvText) {
+                // Split into lines and remove empty ones
+                const lines = csvText.split(/\r?\n/).filter(line => line.trim() !== '');
+                if (lines.length === 0) {
+                    return { headers: [], rows: [] };
+                }
+                
+                // Parse a single line: split by comma and clean up quotes
+                function parseLine(line) {
+                    return line.split(',').map(value => {
+                        return value.trim().replace(/^"|"$/g, ''); // Remove quotes
+                    });
+                }
+                
+                // First line is headers
+                const headers = parseLine(lines[0]);
+                const rows = [];
+                
+                // Remaining lines are data
+                for (let i = 1; i < lines.length; i++) {
+                    const values = parseLine(lines[i]);
+                    const row = {};
+                    // Match each value to its header
+                    for (let j = 0; j < headers.length; j++) {
+                        row[headers[j]] = values[j] || '';
+                    }
+                    rows.push(row);
+                }
+                
+                return { headers, rows };
+            }
+            
+            // Extract gene expression values from a CSV row
+            function extractGeneValues(csvRow) {
+                const geneValues = [];
+                for (let i = 0; i < FEATURE_NAMES.length; i++) {
+                    const geneName = FEATURE_NAMES[i];
+                    const value = parseFloat(csvRow[geneName]);
+                    // Use 0 if value is missing or invalid
+                    geneValues.push(isNaN(value) ? 0 : value);
+                }
+                return geneValues;
+            }
+            
+            // Determine risk level category from percentage
+            function getRiskLevel(percentage) {
+                if (percentage >= 70) {
+                    return { level: 'High', color: 'text-red-600', bg: 'bg-red-100' };
+                }
+                if (percentage >= 40) {
+                    return { level: 'Medium', color: 'text-yellow-600', bg: 'bg-yellow-100' };
+                }
+                return { level: 'Low', color: 'text-green-600', bg: 'bg-green-100' };
+            }
+            
+            // Analyze CSV file
+            analyzeButton.addEventListener('click', async function() {
+                const file = csvFileInput.files[0];
+                if (!file) {
+                    alert('Please select a CSV file first.');
+                    return;
+                }
+                
+                analyzeButton.disabled = true;
+                analyzeButton.textContent = 'Analyzing...';
+                progressInfo.classList.remove('hidden');
+                progressText.textContent = 'Reading CSV file...';
+                
+                try {
+                    const text = await file.text();
+                    progressText.textContent = 'Parsing CSV data...';
+                    const { headers, rows } = parseCSV(text);
+                    
+                    if (rows.length === 0) {
+                        throw new Error('CSV file is empty or has no data rows.');
+                    }
+                    
+                    // Check if required gene columns exist
+                    const missingGenes = FEATURE_NAMES.filter(gene => !headers.includes(gene));
+                    if (missingGenes.length === FEATURE_NAMES.length) {
+                        console.warn('Warning: No gene columns found. Make sure the CSV has columns named: ' + FEATURE_NAMES.slice(0, 5).join(', ') + '...');
+                    } else if (missingGenes.length > 0) {
+                        console.warn('Warning: Some gene columns are missing. Missing genes will be set to 0.');
+                    }
+                    
+                    // Process each row
+                    analysisResults = [];
+                    let totalRisk = 0;
+                    let highRiskCount = 0;
+                    
+                    progressText.textContent = `Processing ${rows.length} rows...`;
+                    
+                    for (let i = 0; i < rows.length; i++) {
+                        if ((i + 1) % 10 === 0) {
+                            progressText.textContent = `Processing row ${i + 1} of ${rows.length}...`;
+                        }
+                        
+                        try {
+                            const geneValues = extractGeneValues(rows[i]);
+                            const probability = predictProbability(geneValues);
+                            const percentage = probability * 100;
+                            
+                            analysisResults.push({
+                                rowNumber: i + 1,
+                                probability: probability,
+                                percentage: percentage,
+                                riskLevel: getRiskLevel(percentage),
+                                geneValues: geneValues,
+                                originalRow: rows[i]
+                            });
+                            
+                            totalRisk += percentage;
+                            if (percentage >= 70) highRiskCount++;
+                        } catch (error) {
+                            console.error(`Error processing row ${i + 1}:`, error);
+                            analysisResults.push({
+                                rowNumber: i + 1,
+                                probability: 0,
+                                percentage: 0,
+                                riskLevel: { level: 'Error', color: 'text-gray-600', bg: 'bg-gray-100' },
+                                error: error.message,
+                                originalRow: rows[i]
+                            });
+                        }
+                    }
+                    
+                    progressText.textContent = 'Finalizing results...';
+                    
+                    // Display results
+                    displayResults(analysisResults, totalRisk, highRiskCount);
+                    
+                    progressInfo.classList.add('hidden');
+                    
+                } catch (error) {
+                    progressInfo.classList.add('hidden');
+                    alert('Error processing CSV file: ' + error.message + '\n\nPlease ensure the CSV file has the correct format with gene columns.');
+                    console.error(error);
+                } finally {
+                    analyzeButton.disabled = false;
+                    analyzeButton.textContent = 'Analyze CSV File';
+                }
+            });
+            
+            // Display analysis results in the table
+            function displayResults(results, totalRisk, highRiskCount) {
+                // Update summary statistics
+                document.getElementById('totalRecords').textContent = results.length;
+                document.getElementById('averageRisk').textContent = (totalRisk / results.length).toFixed(2) + '%';
+                document.getElementById('highRiskCount').textContent = highRiskCount;
+                
+                // Build table rows
+                let tableHTML = '';
+                for (let i = 0; i < results.length; i++) {
+                    const result = results[i];
+                    const rowClass = i % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                    tableHTML += `
+                        <tr class="${rowClass}">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${result.rowNumber}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${result.percentage.toFixed(2)}%</td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 py-1 text-xs font-semibold rounded-full ${result.riskLevel.bg} ${result.riskLevel.color}">
+                                    ${result.riskLevel.level}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                <button onclick="showChart(${i})" class="text-blue-600 hover:text-blue-900 font-medium">
+                                    View Chart
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                resultsTableBody.innerHTML = tableHTML;
+                resultsSection.classList.remove('hidden');
+            }
+            
+            // Show chart for a specific row
+            window.showChart = function(index) {
+                const result = analysisResults[index];
+                if (!result) return;
+                
+                const chartSection = document.getElementById('chartSection');
+                chartSection.classList.remove('hidden');
+                
+                const ctx = document.getElementById('riskChart').getContext('2d');
+                if (riskChart) {
+                    riskChart.destroy();
+                }
+                
+                const percentage = result.percentage.toFixed(2);
+                riskChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Risk Probability', 'Remaining'],
+                        datasets: [{
+                            data: [percentage, (100 - percentage).toFixed(2)],
+                            backgroundColor: ['#ef4444', '#e5e7eb'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'bottom'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.label + ': ' + context.parsed + '%';
+                                    }
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: `Row ${result.rowNumber} - Risk Analysis`
+                            }
+                        },
+                        cutout: '70%'
+                    },
+                    plugins: [{
+                        id: 'centerTextPlugin',
+                        beforeDraw: function(chart) {
+                            const ctx = chart.ctx;
+                            const centerX = (chart.chartArea.left + chart.chartArea.right) / 2;
+                            const centerY = (chart.chartArea.top + chart.chartArea.bottom) / 2;
+                            
+                            ctx.save();
+                            ctx.font = 'bold 32px Arial';
+                            ctx.fillStyle = '#1f2937';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(percentage + '%', centerX, centerY);
+                            ctx.restore();
+                        }
+                    }]
+                });
+                
+                // Scroll to chart
+                chartSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+            
+            // Download results as CSV
+            document.getElementById('downloadResultsButton').addEventListener('click', function() {
+                if (analysisResults.length === 0) {
+                    alert('No results to download.');
+                    return;
+                }
+                
+                const csvContent = 'Row Number,Risk Probability (%),Risk Level\n' +
+                    analysisResults.map(r => `${r.rowNumber},${r.percentage.toFixed(2)},${r.riskLevel.level}`).join('\n');
+                
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'risk_analysis_results.csv';
+                a.click();
+                window.URL.revokeObjectURL(url);
+            });
+            
+            // ============================================================================
+            // CHATBOT CONFIGURATION
+            // ============================================================================
+            
+            // Chatbot elements
+            const chatInput = document.getElementById('chatInput');
+            const sendButton = document.getElementById('sendButton');
+            const chatMessages = document.getElementById('chatMessages');
+            const apiKeyInput = document.getElementById('apiKeyInput');
+            const saveApiKeyButton = document.getElementById('saveApiKeyButton');
+            const clearApiKeyButton = document.getElementById('clearApiKeyButton');
+            const apiKeyStatus = document.getElementById('apiKeyStatus');
+            
+            // Load API key from localStorage or use empty string
+            let apiKey = localStorage.getItem('geminiApiKey') || '';
+            
+            // Update UI based on saved API key
+            if (apiKey) {
+                apiKeyInput.value = '••••••••••••••••'; // Show masked key
+                apiKeyStatus.textContent = '✓ API key saved (hidden for security)';
+                apiKeyStatus.className = 'text-sm mt-2 text-green-600';
+            } else {
+                apiKeyStatus.textContent = 'No API key configured. Using fallback responses.';
+                apiKeyStatus.className = 'text-sm mt-2 text-gray-600';
+            }
+            
+            // Save API key button handler
+            saveApiKeyButton.addEventListener('click', function() {
+                const newKey = apiKeyInput.value.trim();
+                if (newKey && newKey !== '••••••••••••••••') {
+                    apiKey = newKey;
+                    localStorage.setItem('geminiApiKey', apiKey);
+                    apiKeyInput.value = '••••••••••••••••';
+                    apiKeyStatus.textContent = '✓ API key saved successfully!';
+                    apiKeyStatus.className = 'text-sm mt-2 text-green-600';
+                } else if (newKey === '••••••••••••••••') {
+                    apiKeyStatus.textContent = 'API key already saved. Enter a new key to replace it.';
+                    apiKeyStatus.className = 'text-sm mt-2 text-yellow-600';
+                } else {
+                    apiKeyStatus.textContent = 'Please enter a valid API key.';
+                    apiKeyStatus.className = 'text-sm mt-2 text-red-600';
+                }
+            });
+            
+            // Clear API key button handler
+            clearApiKeyButton.addEventListener('click', function() {
+                apiKey = '';
+                localStorage.removeItem('geminiApiKey');
+                apiKeyInput.value = '';
+                apiKeyStatus.textContent = 'API key cleared. Using fallback responses.';
+                apiKeyStatus.className = 'text-sm mt-2 text-gray-600';
+            });
+            
+            // Allow Enter key to save API key
+            apiKeyInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    saveApiKeyButton.click();
+                }
+            });
+            
+            function addMessage(content, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = isUser 
+                    ? 'bg-blue-600 text-white p-3 rounded-lg max-w-xs ml-auto' 
+                    : 'bg-blue-100 p-3 rounded-lg max-w-xs';
+                messageDiv.innerHTML = `<p>${content}</p>`;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            // Simplified chatbot responses
+            const chatbotResponses = {
+                greeting: "Hello! I'm your bioinformatics assistant. I can help explain concepts related to gene expression, cancer detection, and this ML model. How can I assist you today?",
+                geneExpression: "Gene expression refers to the process by which information from a gene is used to create functional gene products (usually proteins). It measures how active a gene is within a cell or tissue. In this application, we analyze the expression levels of 44 different genes that are associated with health outcomes.",
+                model: "This application uses a Logistic Regression machine learning model trained on gene expression data. The model analyzes patterns in 44 different genes and calculates a risk probability based on learned relationships.",
+                csv: "To use the CSV upload feature: 1) Go to the Risk Analyzer page, 2) Click 'Choose File' and select your CSV file, 3) Click 'Analyze CSV File', 4) View results in the table.",
+                risk: "The risk probability is calculated using logistic regression. The model analyzes all 44 gene expression values, multiplies them by learned coefficients, adds an intercept, and applies a sigmoid function to get a probability between 0 and 1.",
+                genes: "The model analyzes 44 different genes: gene_1 through gene_49 (some numbers are skipped). The top 10 most important genes are: gene_28, gene_30, gene_37, gene_29, gene_18, gene_32, gene_20, gene_26, gene_3, and gene_27.",
+                medical: "I cannot provide medical advice, diagnosis, or treatment recommendations. This tool is designed for organizational wellness programs and research purposes only. Please consult a qualified healthcare professional.",
+                accuracy: "The model was trained on a curated dataset and achieved 93.59% accuracy on the test set. However, this is an organizational tool for population-level analysis, not individual medical diagnosis.",
+                help: "I can help you understand: 1) Gene expression concepts, 2) How the ML model works, 3) How to use the CSV upload feature, 4) Risk probability calculations, 5) Information about the genes analyzed.",
+                default: "I'm here to help explain concepts about gene expression, the ML model, and how to use this application. Could you rephrase your question?"
+            };
+            
+            // Fallback chatbot - simplified response logic
+            function getFallbackResponse(message) {
+                const lower = message.toLowerCase();
+                
+                if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) {
+                    return chatbotResponses.greeting;
+                }
+                if (lower.includes('gene expression') || lower.includes('what is gene')) {
+                    return chatbotResponses.geneExpression;
+                }
+                if (lower.includes('model') || lower.includes('how does it work') || lower.includes('algorithm')) {
+                    return chatbotResponses.model;
+                }
+                if (lower.includes('csv') || lower.includes('upload') || lower.includes('file')) {
+                    return chatbotResponses.csv;
+                }
+                if (lower.includes('risk') || lower.includes('probability') || lower.includes('percentage')) {
+                    return chatbotResponses.risk;
+                }
+                if (lower.includes('gene') && (lower.includes('how many') || lower.includes('which'))) {
+                    return chatbotResponses.genes;
+                }
+                if (lower.includes('diagnosis') || lower.includes('treatment') || lower.includes('should i') || lower.includes('medical')) {
+                    return chatbotResponses.medical;
+                }
+                if (lower.includes('accuracy') || lower.includes('reliable') || lower.includes('trust')) {
+                    return chatbotResponses.accuracy;
+                }
+                if (lower.includes('help') || lower.includes('what can you')) {
+                    return chatbotResponses.help;
+                }
+                
+                return chatbotResponses.default;
+            }
+            
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+                
+                addMessage(message, true);
+                chatInput.value = '';
+                
+                // Show loading indicator
+                const loadingDiv = document.createElement('div');
+                loadingDiv.className = 'bg-blue-100 p-3 rounded-lg max-w-xs';
+                loadingDiv.innerHTML = '<p>Thinking...</p>';
+                chatMessages.appendChild(loadingDiv);
+                
+                // Simulate thinking delay
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                // Check if API key is provided
+                if (!apiKey || apiKey.trim() === '') {
+                    // Use fallback chatbot
+                    loadingDiv.remove();
+                    const reply = getFallbackResponse(message);
+                    addMessage(reply, false);
+                    return;
+                }
+                
+                // Try Gemini API if key is provided
+                try {
+                    // System prompt to guide the AI's behavior
+                    const systemPrompt = `You are a helpful and knowledgeable bioinformatics assistant on an organizational wellness platform. 
+                    
+Your role is to explain concepts related to:
+- Gene expression and how it works
+- Cancer detection using machine learning
+- This specific Logistic Regression model that analyzes 44 genes
+- How to use the CSV upload feature
+- Risk probability calculations
+
+IMPORTANT RULES:
+- You MUST NOT provide any medical advice, diagnosis, or treatment recommendations
+- Always politely decline personal medical questions
+- Remind users this is an informational tool for organizational/research purposes, not a substitute for a doctor
+- Be friendly, clear, and educational
+- If asked about medical concerns, direct them to consult qualified healthcare professionals`;
+                    
+                    // Use Gemini 1.5 Flash (stable and fast)
+                    const modelName = "gemini-1.5-flash";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            systemInstruction: {
+                                parts: [{
+                                    text: systemPrompt
+                                }]
+                            },
+                            contents: [{
+                                role: "user",
+                                parts: [{
+                                    text: message
+                                }]
+                            }],
+                            generationConfig: {
+                                temperature: 0.7,
+                                topK: 40,
+                                topP: 0.95,
+                                maxOutputTokens: 1024,
+                            }
+                        })
+                    });
+                    
+                    loadingDiv.remove();
+                    
+                    if (!response.ok) {
+                        const errorData = await response.json().catch(() => ({}));
+                        throw new Error(errorData.error?.message || `API error: ${response.status}`);
+                    }
+                    
+                    const data = await response.json();
+                    
+                    // Extract the response text
+                    if (data.candidates && 
+                        data.candidates[0] && 
+                        data.candidates[0].content && 
+                        data.candidates[0].content.parts && 
+                        data.candidates[0].content.parts[0]) {
+                        const reply = data.candidates[0].content.parts[0].text;
+                        addMessage(reply, false);
+                    } else {
+                        throw new Error('Invalid response format from API');
+                    }
+                    
+                } catch (error) {
+                    loadingDiv.remove();
+                    // Show error message if API key is invalid
+                    if (error.message.includes('API_KEY_INVALID') || error.message.includes('401')) {
+                        addMessage("⚠️ API key is invalid. Please check your Gemini API key in the settings above. Using fallback responses for now.", false);
+                        const reply = getFallbackResponse(message);
+                        addMessage(reply, false);
+                    } else {
+                        // Fallback to rule-based response if API fails
+                        console.error('Chatbot API error (using fallback):', error);
+                        const reply = getFallbackResponse(message);
+                        addMessage(reply, false);
+                    }
+                }
+            }
+            
+            sendButton.addEventListener('click', sendMessage);
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

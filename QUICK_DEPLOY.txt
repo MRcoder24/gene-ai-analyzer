@@ -1,0 +1,54 @@
+================================================================================
+                    QUICK DEPLOYMENT GUIDE - CHOOSE ONE OPTION
+================================================================================
+
+OPTION 1: NETLIFY DROP (EASIEST - NO ACCOUNT NEEDED)
+----------------------------------------------------
+1. Open your web browser
+2. Go to: https://app.netlify.com/drop
+3. Drag this ENTIRE folder onto the page
+4. Wait 30 seconds
+5. Your site is LIVE! Copy the URL they give you.
+
+That's it! No commands, no setup, no account needed initially.
+
+
+OPTION 2: GITHUB PAGES (PERMANENT - FREE FOREVER)
+--------------------------------------------------
+Step 1: Set up git (one-time setup)
+   Run these commands:
+   
+   git config --global user.name "Your Name"
+   git config --global user.email "your.email@example.com"
+
+Step 2: Commit your code
+   git add .
+   git commit -m "Deploy Gene-AI Analyzer"
+
+Step 3: Create GitHub repository
+   - Go to: https://github.com/new
+   - Name: gene-ai-analyzer
+   - Make it PUBLIC
+   - Click "Create repository"
+
+Step 4: Push to GitHub
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/gene-ai-analyzer.git
+   git push -u origin main
+   (Replace YOUR_USERNAME with your GitHub username)
+
+Step 5: Enable GitHub Pages
+   - Go to your repository on GitHub
+   - Settings → Pages
+   - Source: "Deploy from a branch"
+   - Branch: "main", Folder: "/ (root)"
+   - Click Save
+   - Wait 1-2 minutes
+
+Your site: https://YOUR_USERNAME.github.io/gene-ai-analyzer/
+
+
+RECOMMENDED: Start with Netlify Drop for instant deployment!
+
+================================================================================
+
